@@ -188,7 +188,7 @@ renderer.render(scene, camera);
       review: [
         "Ken Carson's die lit imo really put him on the map",
         "He showcases his styles in a more poiloished way (ironically along with the distortion)",
-        "This album is a great step up from whole lotta red in terms of going in full on distortion but still loghter than osamson and the underground.",
+        "This album is a great step up from whole lotta red in terms of going in full on distortion but still lighter than osamason and the underground.",
         "Top Song-Me n My Kup"
       ],
       rating: "8 / 10"
@@ -200,10 +200,34 @@ renderer.render(scene, camera);
       review: [
         "Carti’s magnum opus the best album ",
         "Can't go into an important event without listening to stop breathing that shit will get you turnt for a hospital visit",
-        "each track is perfect(i dont like m3tamorphosis.",
+        "each track is perfect(i dont like m3tamorphosis.)",
         "Top Song-Stop Breathing"
       ],
       rating: "10 / 10"
+    },
+     {
+      title: "Early Life Crisis",
+      artist: "Nettspend",
+      image: "/ALBUM3.jpg",
+      review: [
+        "Good try at rage from nettspend",
+        "Honestly liked his energy on alot of songs despite hating his sound but there really isn't a unique factor in this. ",
+        "Later half stuggles alot for me",
+        "Top Song-Cross em out/Who tf is u"
+      ],
+      rating: "6.5 / 10"
+    },
+    {
+      title: "Flex Musik",
+      artist: "Osamason",
+      image: "/FLEKMP.png",
+      review: [
+        "Lil O's swag is unmatched in the underground. ",
+        "As kai cenat said (IDK what he sayin but i feel real swag) but yeah he is pretty easy to understand compared to others",
+        "Music videos are a huge bonus.",
+        "Top Song-For da Flex"
+      ],
+      rating: "8  / 10"
     }
   ].map((entry, i) => {
     const [open, setOpen] = React.useState(false);

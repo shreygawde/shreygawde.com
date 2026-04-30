@@ -65,9 +65,11 @@ export default function Projects() {
           PROJECTS
         </h1>
         <p className="opacity-70 max-w-2xl mb-16">
-          Experiments, builds, and ideas — structured chaos.  
-          This section will grow as new projects drop.
+          Experiments, builds, and ideas 
         </p>
+               <h2 className="font-art text-[6vw] md:text-[3vw] mt-24 mb-10 text-[--color-accent]">
+  COMPLETED
+</h2>
 
         
         <div
@@ -109,9 +111,27 @@ export default function Projects() {
         </div>
 
         
-        <h2 className="font-art text-[6vw] md:text-[3vw] mt-24 mb-10 text-[--color-accent]">
-          IN DEVELOPMENT
-        </h2>
+       <h2 className="font-art text-[6vw] md:text-[3vw] mt-24 mb-10 text-[--color-accent]">
+  IN DEVELOPMENT
+</h2>
+
+
+<div
+  onClick={() => window.open("https://clearfeed-dun.vercel.app/", "_blank")}
+  className="border border-cyan-400/30 p-6 rounded-2xl bg-black/40 backdrop-blur-sm 
+             hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 cursor-pointer mb-12"
+>
+  <h3 className="text-3xl font-bold text-white mb-2">Clearfeed</h3>
+  <p className="opacity-70 text-sm">
+    A context-aware news platform with a scroll-based feed and Source Lens for multi-perspective analysis.
+  </p>
+
+  <p className="mt-3 text-[--color-accent] text-xs">v0.1</p>
+  <p className="text-cyan-400 text-xs mt-1">View Project →</p>
+</div>
+       <h2 className="font-art text-[6vw] md:text-[3vw] mt-24 mb-10 text-[--color-accent]">
+  IDEAS
+</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {[
             {

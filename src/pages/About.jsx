@@ -29,7 +29,7 @@ export default function About() {
         </p>
         <p className="mt-2 text-lg opacity-80 leading-relaxed">React · Vite · Tailwind · FL Studio · UI Design · Sound Design · Branding
 </p>
-<p className="mt-2 text-lg opacity-80 leading-relaxed">1 deployed site 4 active projects</p>
+<p className="mt-2 text-lg opacity-80 leading-relaxed">2 deployed sites 4 active projects</p>
       </div>
 
       <style>{`
