@@ -9,6 +9,7 @@ export default function Projects() {
     const ctx = canvas.getContext("2d");
     let w, h;
     let t = 0;
+    let animationFrame;
 
     const resize = () => {
       w = canvas.width = window.innerWidth;
@@ -16,7 +17,8 @@ export default function Projects() {
 
     };
     resize();
-    new ResizeObserver(resize).observe(document.body);
+    const observer = new ResizeObserver(resize);
+    observer.observe(document.body);
 
     window.addEventListener("resize", resize);
 
@@ -42,11 +44,15 @@ export default function Projects() {
       }
       ctx.stroke();
 
-      requestAnimationFrame(draw);
+      animationFrame = requestAnimationFrame(draw);
     };
 
     draw();
-    return () => window.removeEventListener("resize", resize);
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      observer.disconnect();
+      window.removeEventListener("resize", resize);
+    };
   }, []);
 
   

@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 export default function Music() {
   const mountRef = useRef(null);
   const [rotation, setRotation] = useState([]);
   const [activeTrack, setActiveTrack] = useState(null);
+  const [openReviews, setOpenReviews] = useState({});
 
   
   useEffect(() => {
@@ -16,7 +17,8 @@ export default function Music() {
 
   
   useEffect(() => {
-    if (!activeTrack) return;
+    const mount = mountRef.current;
+    if (!activeTrack || !mount) return;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
@@ -31,7 +33,7 @@ export default function Music() {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x000000, 1);
-    mountRef.current.appendChild(renderer.domElement);
+    mount.appendChild(renderer.domElement);
 
     const geometry = new THREE.IcosahedronGeometry(3, 6);
     const material = new THREE.MeshBasicMaterial({
@@ -56,8 +58,10 @@ renderer.render(scene, camera);
     camera.add(listener);
     const sound = new THREE.Audio(listener);
     const loader = new THREE.AudioLoader();
+    let disposed = false;
 
     loader.load(activeTrack.audio, (buffer) => {
+      if (disposed) return;
       if (sound.isPlaying) sound.stop();
       sound.setBuffer(buffer);
       sound.setLoop(true);
@@ -70,9 +74,10 @@ renderer.render(scene, camera);
     const positions = geometry.attributes.position.array;
     let hueShift = 0;
     const clock = new THREE.Clock();
+    let animationFrame;
 
     const animate = () => {
-      requestAnimationFrame(animate);
+      animationFrame = requestAnimationFrame(animate);
       const delta = clock.getDelta();
       const data = analyser.getFrequencyData();
       const bass = data.slice(0, 32).reduce((a, b) => a + b, 0) / 32;
@@ -112,11 +117,14 @@ renderer.render(scene, camera);
     window.addEventListener("resize", onResize);
 
     return () => {
+      disposed = true;
+      cancelAnimationFrame(animationFrame);
       window.removeEventListener("resize", onResize);
       if (sound.isPlaying) sound.stop();
-      if (mountRef.current?.contains(renderer.domElement)) {
-        mountRef.current.removeChild(renderer.domElement);
-      }
+      mount.removeChild(renderer.domElement);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
     };
   }, [activeTrack]);
 
@@ -229,12 +237,15 @@ renderer.render(scene, camera);
       ],
       rating: "8  / 10"
     }
-  ].map((entry, i) => {
-    const [open, setOpen] = React.useState(false);
+  ].map((entry) => {
+    const open = Boolean(openReviews[entry.title]);
     return (
       <div
-        key={i}
-        onClick={() => setOpen(!open)}
+        key={entry.title}
+        onClick={() => setOpenReviews((current) => ({
+          ...current,
+          [entry.title]: !current[entry.title],
+        }))}
         className={`relative mx-auto my-6 max-w-2xl transition-all duration-500 border border-white/10 rounded-2xl bg-black/40 backdrop-blur-md cursor-pointer overflow-hidden ${
           open ? "p-6 scale-[1.02]" : "p-4 hover:scale-[1.01]"
         }`}
